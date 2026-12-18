@@ -1,0 +1,80 @@
+{
+  "account": "0zk1qyshnlgrjhycpzkj7zum9tdx6xump9p40y6ky2gq4qwsuflj7c5j4rv7j6fe3z53lu4vzeqppnnkaqfsv0w4rjlpgmvcc8zyjgmwx6gnamztknd94ah52jp72g9",
+  "requests": [
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0303030303030303030303030303030303030303030303030303030303030303"
+      ],
+      "outputs": [
+        {
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "kind": "change",
+          "value": "0x1312d00"
+        },
+        {
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "kind": "npk",
+          "value": "0x7270e00",
+          "random": "0x08080808080808080808080808080808",
+          "recipient0zk": "0zk1qy584zy99u4jf3pxvk548nsngxgdfu967dx7ype2e26kwqcf8jnnmrv7j6fe3z53lazuptxk9nhc8329cxssdllc5hlu8vzvt0njl6klk5rn8xk4jc8lz649tfc"
+        }
+      ],
+      "boundParams": {
+        "chainId": "0x1",
+        "treeNumber": 3,
+        "minGasPrice": "0x0",
+        "unshield": 0,
+        "adaptContract": "0x3cd121265675241127aa2522e3c449d29a459648",
+        "adaptParams": "0x24acf3480cadc77c8ffd18d99ba3719ce5e9bdf74b4e727cc619d6712e57d01d"
+      },
+      "walletSource": "0x00000000000000000000000009048c",
+      "swap": {
+        "kind": "sideB",
+        "order": {
+          "nonce": "0x1414141414141414141414141414141414141414141414141414141414141414",
+          "validUntil": 1800000900,
+          "fee": {
+            "feeBP": 0,
+            "feeNpk": "0x08f5fce2794f51bd7d243864976586e87daddedbe34e1bb7bdbcea7efbb2c79d"
+          },
+          "assetsA": [
+            {
+              "token": {
+                "tokenType": 0,
+                "tokenAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "tokenSubID": "0x0"
+              },
+              "recipientNpk": "0x157c31ae36fb9bfe33a31d5b6e03d4cff696e26ffaf7aa83031ee2e8cbfc6f8e",
+              "value": "0x7270e00"
+            }
+          ],
+          "assetsB": [
+            {
+              "token": {
+                "tokenType": 0,
+                "tokenAddress": "0x6b175474e89094c44da98b954eedeac495271d0f",
+                "tokenSubID": "0x0"
+              },
+              "recipientNpk": "0x22e9efc9e825c7a9bc5e4f86d827a4cce7a470a4a38d9fe05cc04b9fcd93872a",
+              "value": "0xde0b6b3a7640000"
+            },
+            {
+              "token": {
+                "tokenType": 0,
+                "tokenAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                "tokenSubID": "0x0"
+              },
+              "recipientNpk": "0x100113fe61e4f6d12db0c0f824128bc93abc24891b40d4045231c66e5b8c27d7",
+              "value": "0x853a0d2313c000"
+            }
+          ]
+        },
+        "receiveRandoms": [
+          "0x0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "0x09090909090909090909090909090909"
+        ]
+      }
+    }
+  ]
+}

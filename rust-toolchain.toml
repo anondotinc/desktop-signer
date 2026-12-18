@@ -1,0 +1,5 @@
+# One compiler for every build, so two people building the same commit can compare results.
+[toolchain]
+channel = "1.96.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

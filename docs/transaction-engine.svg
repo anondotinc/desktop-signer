@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" role="img" aria-labelledby="title desc">
+  <title id="title">How Desktop Signer approves a private transaction</title>
+  <desc id="desc">The wallet prepares a request. The desktop app checks the request and the private engine checks the payments. The app displays the review for approval. Rejection or expiry stops the flow. With approval, the engine signs, the app returns the reply and the wallet verifies it before proving and submitting.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; fill: #241d18 }
+      .heading { font-weight: 700; font-size: 34px; letter-spacing: -.9px }
+      .owner, .label { font-weight: 600; font-size: 21px; letter-spacing: -.3px }
+      .meta, .path, .number, .edge { font-family: Menlo, "Liberation Mono", monospace; font-size: 15px; fill: #655d54 }
+      .path { font-size: 16px }
+      .copy { font-size: 18px; fill: #52493f }
+      .number { font-weight: bold; text-anchor: middle }
+      .step { fill: #fff; stroke: #dcd3c7; stroke-width: 1.5 }
+      .wallet { fill: #eae5f8 }
+      .app { fill: #ffe1c6 }
+      .engine { fill: #ddf0e6 }
+      .arrow { fill: none; stroke: #766553; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; marker-end: url(#arrow) }
+      .yes { stroke: #187052; marker-end: url(#yes) }
+      .green { fill: #15583f }
+      .brown { fill: #83390d }
+      .purple { fill: #573f86 }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#766553" stroke-width="2" stroke-linejoin="round"/>
+    </marker>
+    <marker id="yes" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#187052" stroke-width="2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="738" rx="24" fill="#fdfaf5"/>
+  <text x="38" y="54" class="heading">Private transaction flow</text>
+  <text x="1162" y="49" text-anchor="end" class="meta">anon_signPrivate  /  v0.1.0</text>
+  <path d="M38 78H1162M38 678H1162" stroke="#dfd5c7" stroke-width="1.5"/>
+  <g transform="translate(38 101)">
+    <rect class="wallet" width="8" height="47" rx="4"/>
+    <text class="owner" x="21" y="18">Requesting wallet</text>
+    <text class="path" x="21" y="44">Outside the signer</text>
+  </g>
+  <g transform="translate(428 101)">
+    <rect class="app" width="8" height="47" rx="4"/>
+    <text class="owner" x="21" y="18">Desktop app</text>
+    <text class="path" x="21" y="44">src/</text>
+  </g>
+  <g transform="translate(818 101)">
+    <rect class="engine" width="8" height="47" rx="4"/>
+    <text class="owner" x="21" y="18">Private engine</text>
+    <text class="path" x="21" y="44">railgun/src/</text>
+  </g>
+  <g transform="translate(38 170)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="wallet" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number purple" x="36.5" y="38">01</text>
+    <text class="label" x="66" y="40">Prepare the request</text>
+    <text class="copy" x="20" y="76">Choose inputs, amounts and</text>
+    <text class="copy" x="20" y="100">recipients. Show the fingerprint</text>
+    <text class="copy" x="20" y="124">for comparison on the signer.</text>
+  </g>
+  <path class="arrow" d="M389 241h31"/>
+  <g transform="translate(428 170)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="app" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number brown" x="36.5" y="38">02</text>
+    <text class="label" x="66" y="40">Check the request</text>
+    <text class="copy" x="20" y="76">Check the ID, size, format and</text>
+    <text class="copy" x="20" y="100">expiry. Select the account and</text>
+    <text class="copy" x="20" y="124">hash the clear request bytes.</text>
+  </g>
+  <path class="arrow" d="M779 241h31"/>
+  <g transform="translate(818 170)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="engine" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number green" x="36.5" y="38">03</text>
+    <text class="label" x="66" y="40">Validate payments</text>
+    <text class="copy" x="20" y="76">Match the private account, chain,</text>
+    <text class="copy" x="20" y="100">outputs, fees and route. Keep the</text>
+    <text class="copy" x="20" y="124">validated groups in a review.</text>
+  </g>
+  <path class="arrow" d="M990 319v37q0 14-14 14H780"/>
+  <text class="edge" x="802" y="355">Review sections</text>
+  <g transform="translate(428 341)">
+    <rect width="344" height="142" rx="16" fill="#fff2e4" stroke="#e66b28" stroke-width="2"/>
+    <rect x="19" y="17" width="35" height="31" rx="9" fill="#ff985a"/>
+    <text class="number" x="36.5" y="38" style="fill:#40200d">04</text>
+    <text class="label" x="66" y="40">Ask for approval</text>
+    <text class="copy" x="20" y="76">Compare the fingerprint, review</text>
+    <text class="copy" x="20" y="100">the details and hold to approve.</text>
+    <text class="copy" x="20" y="124">Recheck account and deadline.</text>
+  </g>
+  <path class="arrow" d="M421 412h-32" stroke-dasharray="5 5"/>
+  <g transform="translate(38 355)">
+    <rect width="344" height="114" rx="16" fill="#f7f1e9" stroke="#c9bcac" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <text class="label" x="20" y="35">Rejected or expired</text>
+    <text class="copy" x="20" y="65">The app locks the vault and</text>
+    <text class="copy" x="20" y="89">drops the review without signing.</text>
+  </g>
+  <path class="arrow yes" d="M779 455h197q14 0 14 14v35"/>
+  <text class="edge green" x="804" y="440">Approved review</text>
+  <g transform="translate(818 512)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="engine" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number green" x="36.5" y="38">05</text>
+    <text class="label" x="66" y="40">Build and sign</text>
+    <text class="copy" x="20" y="76">Build outputs and encrypt notes.</text>
+    <text class="copy" x="20" y="100">Hash each group, sign it locally</text>
+    <text class="copy" x="20" y="124">and check every signature.</text>
+  </g>
+  <path class="arrow" d="M811 583h-31"/>
+  <g transform="translate(428 512)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="app" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number brown" x="36.5" y="38">06</text>
+    <text class="label" x="66" y="40">Return the reply</text>
+    <text class="copy" x="20" y="76">Match the request ID, method</text>
+    <text class="copy" x="20" y="100">and fingerprint. Return all groups</text>
+    <text class="copy" x="20" y="124">together and lock the vault.</text>
+  </g>
+  <path class="arrow" d="M421 583h-32"/>
+  <g transform="translate(38 512)">
+    <rect class="step" width="344" height="142" rx="16"/>
+    <rect class="wallet" x="19" y="17" width="35" height="31" rx="9"/>
+    <text class="number purple" x="36.5" y="38">07</text>
+    <text class="label" x="66" y="40">Verify the reply</text>
+    <text class="copy" x="20" y="76">Check the outputs, commitments</text>
+    <text class="copy" x="20" y="100">and signatures. Create the proof</text>
+    <text class="copy" x="20" y="124">and arrange submission.</text>
+  </g>
+  <text class="copy" x="38" y="715">Approval means the signer created a reply. Check the wallet for delivery and settlement.</text>
+</svg>

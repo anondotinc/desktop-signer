@@ -1,0 +1,29 @@
+{
+  "account": "0x78839f6054d7ed13918bae0473ba31b1ca9d7265",
+  "kind": "multicall",
+  "chainId": 42161,
+  "nonce": "0",
+  "requireSuccess": false,
+  "calls": [
+    {
+      "to": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+      "value": "500000000000000000",
+      "data": "0xd0e30db0"
+    },
+    {
+      "to": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+      "value": "0",
+      "data": "0x095ea7b3000000000000000000000000dbf03b407c01e7cd3cbea99509d93f8dddc8c6fbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "to": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+      "value": "0",
+      "data": "0xa22cb465000000000000000000000000dbf03b407c01e7cd3cbea99509d93f8dddc8c6fb0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "to": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "value": "1000000000000000",
+      "data": "0x"
+    }
+  ]
+}

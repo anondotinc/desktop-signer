@@ -1,0 +1,26 @@
+/target/
+.DS_Store
+
+# Local accounts and wallet exchanges
+*.anonvault
+*.anonreply
+*.anonrequest
+anon-activity-*.csv
+anon-activity-*.json
+
+# Local signing and release inputs
+.env
+.env.*
+!.env.example
+*.mobileprovision
+*.provisionprofile
+*.p8
+*.p12
+*.pfx
+*.key
+*.pem
+r2.local.json
+
+# Local checks
+__pycache__/
+*.pyc

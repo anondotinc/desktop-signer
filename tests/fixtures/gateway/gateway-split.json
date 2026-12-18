@@ -1,0 +1,55 @@
+{
+  "account": "0zk1qyshnlgrjhycpzkj7zum9tdx6xump9p40y6ky2gq4qwsuflj7c5j4rv7j6fe3z53lu4vzeqppnnkaqfsv0w4rjlpgmvcc8zyjgmwx6gnamztknd94ah52jp72g9",
+  "gateway": {
+    "recipient": "0x8e7b94f6378d483af5a071c85921dcceb524f06c",
+    "integratorFeeBP": 10,
+    "integratorFeeRecipient": "0xabababababababababababababababababababab",
+    "unwrapNative": false
+  },
+  "requests": [
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0202020202020202020202020202020202020202020202020202020202020202"
+      ],
+      "boundParams": {
+        "treeNumber": 3,
+        "minGasPrice": "0x1",
+        "unshield": 1,
+        "chainId": "0x1",
+        "adaptContract": "0xb25058ccb45e0cd7d588e18e23a1e02b85f59f54",
+        "adaptParams": "0x183a5d27cbda77209ef7cfa2cfb1376c8cc2a7195dacf26a621af27754d28ec1"
+      },
+      "outputs": [
+        {
+          "kind": "unshield",
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x2faf083",
+          "recipientAddress": "0xb25058ccb45e0cd7d588e18e23a1e02b85f59f54"
+        }
+      ]
+    },
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0303030303030303030303030303030303030303030303030303030303030303"
+      ],
+      "boundParams": {
+        "treeNumber": 3,
+        "minGasPrice": "0x1",
+        "unshield": 1,
+        "chainId": "0x1",
+        "adaptContract": "0xb25058ccb45e0cd7d588e18e23a1e02b85f59f54",
+        "adaptParams": "0x183a5d27cbda77209ef7cfa2cfb1376c8cc2a7195dacf26a621af27754d28ec1"
+      },
+      "outputs": [
+        {
+          "kind": "unshield",
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x2faf07d",
+          "recipientAddress": "0xb25058ccb45e0cd7d588e18e23a1e02b85f59f54"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "account": "0x78839f6054d7ed13918bae0473ba31b1ca9d7265",
+  "chainId": 42161,
+  "maxPriorityFeePerGas": "10000000",
+  "maxFeePerGas": "200000000",
+  "to": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+  "value": "0",
+  "data": "0x095ea7b3000000000000000000000000dbf03b407c01e7cd3cbea99509d93f8dddc8c6fbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "nonce": "7",
+  "gasLimit": "250000"
+}

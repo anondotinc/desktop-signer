@@ -1,0 +1,82 @@
+[
+  {
+    "device": {
+      "purpose": "atomic",
+      "chainId": 1,
+      "index": 0
+    },
+    "purposeId": 0,
+    "path": "m/44'/60'/1984'/7702'/0'/1'/0'",
+    "address": "0x1C673Ea3a5F191fb3F9c5aa81E3ff56180Da35a0"
+  },
+  {
+    "device": {
+      "purpose": "non-atomic",
+      "chainId": 1,
+      "index": 0
+    },
+    "purposeId": 1,
+    "path": "m/44'/60'/1984'/7702'/1'/1'/0'",
+    "address": "0x092c760bd4D088Ddf0f9d12e927175282cA61f86"
+  },
+  {
+    "device": {
+      "purpose": "position",
+      "chainId": 1,
+      "index": 0
+    },
+    "purposeId": 2,
+    "path": "m/44'/60'/1984'/7702'/2'/1'/0'",
+    "address": "0xb84021a8906804c39C0c02932da47d5A1b603c2D"
+  },
+  {
+    "device": {
+      "purpose": "deposit",
+      "chainId": 1,
+      "index": 0
+    },
+    "purposeId": 3,
+    "path": "m/44'/60'/1984'/7702'/3'/1'/0'",
+    "address": "0x3DdE73eBfc33feAB023B1669e1B9BC568ae447cf"
+  },
+  {
+    "device": {
+      "purpose": "gas",
+      "chainId": 1,
+      "index": 0
+    },
+    "purposeId": 4,
+    "path": "m/44'/60'/1984'/7702'/4'/1'/0'",
+    "address": "0x8a6FAF53Bcb4518c5075DaB8192889A7b561D88b"
+  },
+  {
+    "device": {
+      "purpose": "gas",
+      "chainId": 8453,
+      "index": 7
+    },
+    "purposeId": 4,
+    "path": "m/44'/60'/1984'/7702'/4'/8453'/7'",
+    "address": "0xEDe59b3e6d7f2AB7b27D943D8E43Ae77c5136aA4"
+  },
+  {
+    "device": {
+      "purpose": "atomic",
+      "chainId": 8453,
+      "index": 7
+    },
+    "purposeId": 0,
+    "path": "m/44'/60'/1984'/7702'/0'/8453'/7'",
+    "address": "0x016E11Bb366813F7b19331848eaBeE4c153285B2"
+  },
+  {
+    "device": {
+      "purpose": "gas",
+      "chainId": 1,
+      "index": 2147483647
+    },
+    "purposeId": 4,
+    "path": "m/44'/60'/1984'/7702'/4'/1'/2147483647'",
+    "address": "0xeDa9696Cd97067C03c293301D59b2bE819fFE45C"
+  }
+]

@@ -1,0 +1,128 @@
+name: Desktop signer
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Build release archives for a version such as v0.1.0. Leave blank for checks only.'
+        type: string
+        required: false
+        default: ''
+
+# CI prepares a download for review. It never tags or publishes a build.
+permissions:
+  contents: read
+env:
+  RELEASE_TAG: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag || '' }}
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: runner.os == 'Linux' || env.RELEASE_TAG != ''
+        with:
+          python-version: '3.12'
+      - name: Install Rust and checks
+        run: rustup toolchain install 1.96.1 --profile minimal --component clippy,rustfmt
+      - name: Select toolchain
+        run: rustup override set 1.96.1
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - name: Test Mac device providers with synthetic credentials
+        if: runner.os == 'macOS'
+        run: |
+          cargo test --workspace --locked --features local-touch-id
+          cargo test --workspace --locked --features provisioned-macos
+      - name: Verify bundled font and dependency notices
+        if: runner.os == 'Linux'
+        run: |
+          cargo fetch --locked
+          python3 -I scripts/check-font-notices.py
+          python3 -I scripts/rust-notices.py --check
+      - name: Test packaging and publishing with local fixtures
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python3 -I scripts/test-build-release.py
+          python3 -I scripts/test-notarize-macos.py
+          python3 -I scripts/test-prepare-release.py
+          node --test scripts/publish-release.test.mjs scripts/verify-cdn.test.mjs scripts/publish-update.test.mjs
+      - name: Release build without builder paths
+        if: env.RELEASE_TAG == ''
+        shell: bash
+        run: . scripts/release-env.sh && cargo build --release --locked
+      - name: Install both Mac architectures
+        if: env.RELEASE_TAG != '' && runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build the native release archive and record its commit and checksum
+        if: env.RELEASE_TAG != ''
+        shell: bash
+        run: scripts/build-release.sh "$RELEASE_TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.RELEASE_TAG != ''
+        with:
+          name: signer-native-${{ matrix.os }}
+          path: target/release-assets/*
+          if-no-files-found: error
+          compression-level: 0
+
+  assemble:
+    needs: native
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: signer-native-*
+          path: target/release-assets/
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Assemble all platforms and check the GitHub draft offline
+        shell: bash
+        run: |
+          python3 -I scripts/assemble-release.py "$RELEASE_TAG"
+          node scripts/publish-release.mjs "$RELEASE_TAG" --github --commit "$(git rev-parse HEAD)"
+      - name: Check the packaged Windows executable for runtime DLL dependencies
+        shell: bash
+        run: |
+          archive="target/releases/$RELEASE_TAG/anon-desktop-signer-$RELEASE_TAG-windows-x86_64.zip"
+          unzip -p "$archive" anon-desktop-signer.exe > "$RUNNER_TEMP/signer.exe"
+          objdump -p "$RUNNER_TEMP/signer.exe" > "$RUNNER_TEMP/signer.imports"
+          grep -qiE 'file format (pei|coff)-x86-64' "$RUNNER_TEMP/signer.imports"
+          grep -qiE 'DLL Name:[[:space:]]+kernel32\.dll' "$RUNNER_TEMP/signer.imports"
+          if grep -iE 'DLL Name:[[:space:]]+(vcruntime[0-9a-z_]*|msvc[pr][0-9a-z_]*|ucrtbased?|api-ms-win-crt-[-0-9a-z]+)\.dll' "$RUNNER_TEMP/signer.imports"; then
+            echo 'The portable executable still requires an external C runtime.' >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signer-${{ env.RELEASE_TAG }}
+          path: target/releases/${{ env.RELEASE_TAG }}/*
+          if-no-files-found: error
+          compression-level: 0

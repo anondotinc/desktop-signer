@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "highlights": [
+    "Review payments and fees offline before signing with your vault.",
+    "Unlock with a password, a device-bound PIN or supported device authentication.",
+    "Search your local activity and export selected results as CSV or JSON.",
+    "Get weekly update checks while locked or open a signed update file offline."
+  ]
+}

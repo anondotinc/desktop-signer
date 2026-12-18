@@ -1,0 +1,14 @@
+*.sh text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+RIGHTS.txt text eol=lf
+THIRD-PARTY-NOTICES.txt text eol=lf whitespace=-blank-at-eol linguist-generated=true
+RUST-NOTICES.txt text eol=lf whitespace=-blank-at-eol linguist-generated=true
+assets/fonts/OFL.txt text eol=lf whitespace=-blank-at-eol linguist-vendored=true
+assets/licenses/rust/** text eol=lf whitespace=-blank-at-eol linguist-vendored=true
+*.png binary
+*.icns binary
+*.ico binary
+
+assets/update-key.hex text eol=lf
+assets/updates.json text eol=lf

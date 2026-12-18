@@ -1,0 +1,87 @@
+[workspace]
+members = ["railgun"]
+resolver = "2"
+
+[package]
+name = "anon-desktop-signer"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96"
+publish = false
+default-run = "anon-desktop-signer"
+
+[features]
+# Explicit local Mac build. Never switch providers after an authentication error.
+local-touch-id = []
+# The packaging script opts in only for a provisioned Mac application.
+provisioned-macos = []
+
+[dependencies]
+anon-railgun = { path = "railgun" }
+hkdf = "0.12"
+hmac = "0.12"
+aes-gcm = { version = "0.10", features = ["zeroize"] }
+argon2 = { version = "0.5", features = ["zeroize"] }
+bip32 = { version = "0.5", default-features = false, features = ["std", "secp256k1"] }
+bip39 = { version = "2.2", features = ["zeroize"] }
+chacha20poly1305 = "0.10"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts","glow","x11","wayland"] }
+getrandom = "0.2"
+hex = "0.4"
+k256 = { version = "0.13", features = ["ecdsa"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal","async-std"] }
+rlp = "0.5"
+ruint = "1.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+sha3 = "0.10"
+sha2 = "0.10"
+p256 = { version = "0.13", default-features = false, features = ["arithmetic", "ecdh"] }
+time = { version = "0.3", features = ["formatting"] }
+data-encoding = "2.9"
+zeroize = { version = "1", features = ["derive"] }
+qrcode = { version = "0.14.1", default-features = false }
+# The optional update check uses HTTPS with bundled WebPKI roots. The same
+# ring dependency verifies the signed release feed, including offline imports.
+ureq = { version = "3.4", default-features = false, features = ["rustls"] }
+ring = "0.17.14"
+
+[target.'cfg(target_os = "windows")'.dependencies.keyring]
+version = "3.6.3"
+default-features = false
+features = ["windows-native"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6.3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation = "0.10.1"
+dispatch2 = "0.3.1"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSPanel", "NSResponder", "NSSavePanel", "NSWindow"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSString", "NSURL"] }
+security-framework = { version = "3.7.0", features = ["OSX_10_15"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58.0", features = ["Foundation", "Security_Credentials", "Security_Cryptography_Core", "Storage_Streams"] }
+
+[dev-dependencies]
+png = "0.18"
+
+[profile.release]
+panic = "abort"
+strip = true
+# One codegen unit keeps the output independent of the builder's core count.
+codegen-units = 1
+# An arithmetic overflow in a signer stops the app. It never wraps silently.
+overflow-checks = true
+
+# Keep the bundled helper-dependent executable out of target/release.
+[profile.touch-id]
+inherits = "release"
+
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

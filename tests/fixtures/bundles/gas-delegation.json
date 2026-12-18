@@ -1,0 +1,11 @@
+{
+  "device": {
+    "purpose": "gas",
+    "chainId": 1,
+    "index": 0
+  },
+  "account": "0x8a6FAF53Bcb4518c5075DaB8192889A7b561D88b",
+  "chainId": 1,
+  "address": "0x05ae73c5925d843864ae6f261f3175de2ebcd963",
+  "nonce": "8"
+}

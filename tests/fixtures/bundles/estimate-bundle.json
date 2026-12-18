@@ -1,0 +1,24 @@
+{
+  "account": "0xd7Dd0d6A0e1Ffe211C212dDDE5A0A0632c887C82",
+  "chainId": 1,
+  "kind": "multicall",
+  "nonce": "340282366920938463463374607431768211456",
+  "requireSuccess": true,
+  "calls": [
+    {
+      "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "value": "0",
+      "data": "0xa9059cbb0000000000000000000000008e7b94f6378d483af5a071c85921dcceb524f06c00000000000000000000000000000000000000000000000000000000077afa60"
+    },
+    {
+      "to": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "value": "250000000000000000",
+      "data": "0xd0e30db0"
+    }
+  ],
+  "device": {
+    "purpose": "atomic",
+    "chainId": 1,
+    "index": 7
+  }
+}

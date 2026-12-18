@@ -1,0 +1,80 @@
+{
+  "account": "0zk1qyshnlgrjhycpzkj7zum9tdx6xump9p40y6ky2gq4qwsuflj7c5j4rv7j6fe3z53lu4vzeqppnnkaqfsv0w4rjlpgmvcc8zyjgmwx6gnamztknd94ah52jp72g9",
+  "requests": [
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0505050505050505050505050505050505050505050505050505050505050505"
+      ],
+      "outputs": [
+        {
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "kind": "change",
+          "value": "0x1312d00"
+        },
+        {
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "kind": "npk",
+          "value": "0x7270e00",
+          "random": "0x08080808080808080808080808080808",
+          "recipient0zk": "0zk1qy584zy99u4jf3pxvk548nsngxgdfu967dx7ype2e26kwqcf8jnnmrv7j6fe3z53lazuptxk9nhc8329cxssdllc5hlu8vzvt0njl6klk5rn8xk4jc8lz649tfc"
+        }
+      ],
+      "boundParams": {
+        "chainId": "0x1",
+        "treeNumber": 3,
+        "minGasPrice": "0x0",
+        "unshield": 0,
+        "adaptContract": "0x3cd121265675241127aa2522e3c449d29a459648",
+        "adaptParams": "0x8173886a9748d9c6d5885437093032385f79d7d0e4e8997e78d4d166a802477b"
+      },
+      "walletSource": "0x00000000000000000000000009048c",
+      "swap": {
+        "kind": "taker",
+        "order": {
+          "nonce": "0x1616161616161616161616161616161616161616161616161616161616161616",
+          "validUntil": 1800000900,
+          "railgunShieldFee": 25,
+          "railgunUnshieldFee": 25,
+          "makerGives": [
+            {
+              "token": {
+                "tokenType": 0,
+                "tokenAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                "tokenSubID": "0x0"
+              },
+              "grossUnshieldValue": "0x8700cc75770000",
+              "gatewayShieldInputValue": "0x867d9477eed300",
+              "shieldedReceiveValue": "0x85fadc04bd9b9f"
+            }
+          ],
+          "makerReceives": [
+            {
+              "token": {
+                "tokenType": 0,
+                "tokenAddress": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "tokenSubID": "0x0"
+              },
+              "recipientNpk": "0x157c31ae36fb9bfe33a31d5b6e03d4cff696e26ffaf7aa83031ee2e8cbfc6f8e",
+              "value": "0x7270e00"
+            }
+          ]
+        },
+        "receiveRandoms": ["0x09090909090909090909090909090909"],
+        "targets": [
+          {
+            "recipientNpk": "0x100113fe61e4f6d12db0c0f824128bc93abc24891b40d4045231c66e5b8c27d7",
+            "ciphertext": {
+              "encryptedBundle": [
+                "0x6f629cd0f9048e438124db60517be9c16b13649a9995f99475886e51a42a6724",
+                "0x22b8b0dfa57dec30e25df6c2bfba3c98780bf819950ee605c147798ec29ac300",
+                "0xc471a6af070fde8374d82cb52afff51eaaecee4aeef77a8e9e223cf0dc1bb0c0"
+              ],
+              "shieldKey": "0xfd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

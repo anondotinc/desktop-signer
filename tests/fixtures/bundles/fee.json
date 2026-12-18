@@ -1,0 +1,28 @@
+{
+  "account": "0zk1qyshnlgrjhycpzkj7zum9tdx6xump9p40y6ky2gq4qwsuflj7c5j4rv7j6fe3z53lu4vzeqppnnkaqfsv0w4rjlpgmvcc8zyjgmwx6gnamztknd94ah52jp72g9",
+  "requests": [
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0202020202020202020202020202020202020202020202020202020202020202"
+      ],
+      "boundParams": {
+        "treeNumber": 3,
+        "minGasPrice": "0x1",
+        "chainId": "0x1",
+        "unshield": 0,
+        "adaptContract": "0x78839f6054d7ed13918bae0473ba31b1ca9d7265"
+      },
+      "bundleAccount": "0x78839f6054d7ed13918bae0473ba31b1ca9d7265",
+      "outputs": [
+        {
+          "kind": "broadcaster",
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x493e0",
+          "recipientMasterPublicKey": "0x0e51e149c6a4c05ae75fcd5118bd60817759a48571a3ac50cc16790e719ef55c",
+          "recipientViewingPublicKey": "0x1232fd0abd1e1033b10a4778691dcbf3b671265bc48b60d39fcc7c2f89474b4f"
+        }
+      ]
+    }
+  ]
+}

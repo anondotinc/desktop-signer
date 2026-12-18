@@ -1,0 +1,11 @@
+Anon Desktop Signer
+
+All rights reserved in Anon's original code and brand assets.
+
+The source is provided for inspection. No general license is granted to
+reuse, modify or redistribute Anon's code or brand assets. Rights under
+applicable law and the hosting platform's terms are unaffected.
+
+Third-party components retain their own licenses. See RUST-NOTICES.txt
+for the Rust dependencies and standard library, and THIRD-PARTY-NOTICES.txt
+for the embedded fonts.

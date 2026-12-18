@@ -1,0 +1,16 @@
+{
+  "account": "0x8a6FAF53Bcb4518c5075DaB8192889A7b561D88b",
+  "device": {
+    "purpose": "gas",
+    "chainId": 1,
+    "index": 0
+  },
+  "chainId": 1,
+  "nonce": "3",
+  "maxPriorityFeePerGas": "1000000000",
+  "maxFeePerGas": "18000000000",
+  "gasLimit": "21000",
+  "to": "0x8e7b94f6378d483af5a071c85921dcceb524f06c",
+  "value": "15000000000000000",
+  "data": "0x"
+}

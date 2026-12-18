@@ -1,0 +1,46 @@
+{
+  "account": "0zk1qyshnlgrjhycpzkj7zum9tdx6xump9p40y6ky2gq4qwsuflj7c5j4rv7j6fe3z53lu4vzeqppnnkaqfsv0w4rjlpgmvcc8zyjgmwx6gnamztknd94ah52jp72g9",
+  "requests": [
+    {
+      "merkleRoot": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "nullifiers": [
+        "0x0505050505050505050505050505050505050505050505050505050505050505"
+      ],
+      "boundParams": {
+        "treeNumber": 3,
+        "chainId": "0x1",
+        "minGasPrice": "0x1",
+        "unshield": 0,
+        "adaptContract": "0x8590cC125eFfF32E0348348873a9e9484cd73B7C",
+        "adaptParams": "0xfa3fb60f4958e50b1f6f06f404429e31e0a3f832bd1998e2283d480ad15bb80b"
+      },
+      "walletSource": "0x00000000000000000000000009048c",
+      "schedule": {
+        "random": "0x66666666666666666666666666666666666666666666666666666666666666",
+        "executeAfter": 1800086400,
+        "executeBefore": 1800172800,
+        "recipientAddress": "0x0000000000000000000000000000000000000000"
+      },
+      "outputs": [
+        {
+          "kind": "broadcaster",
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x61a80",
+          "recipientMasterPublicKey": "0x0e51e149c6a4c05ae75fcd5118bd60817759a48571a3ac50cc16790e719ef55c",
+          "recipientViewingPublicKey": "0x1232fd0abd1e1033b10a4778691dcbf3b671265bc48b60d39fcc7c2f89474b4f"
+        },
+        {
+          "kind": "change",
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x1775dc0"
+        },
+        {
+          "tokenHash": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0x7735940",
+          "kind": "transfer",
+          "recipient0zk": "0zk1qy584zy99u4jf3pxvk548nsngxgdfu967dx7ype2e26kwqcf8jnnmrv7j6fe3z53lazuptxk9nhc8329cxssdllc5hlu8vzvt0njl6klk5rn8xk4jc8lz649tfc"
+        }
+      ]
+    }
+  ]
+}
